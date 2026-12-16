@@ -41,7 +41,7 @@ app.add_middleware(
 )
 
 # 2. تحميل الموديلات عند بدء التشغيل
-TEXT_MODEL_PATH = "./egyptian_scam_model"
+TEXT_MODEL_PATH = os.getenv("TEXT_MODEL_PATH", "./egyptian_scam_model")
 tokenizer = AutoTokenizer.from_pretrained(TEXT_MODEL_PATH)
 text_model = AutoModelForSequenceClassification.from_pretrained(TEXT_MODEL_PATH)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
